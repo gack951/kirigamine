@@ -1,0 +1,12 @@
+[Unit]
+Description=Kirigamine Tailscale Serve proxy
+After=kirigamine.service
+Wants=kirigamine.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/tailscale serve --service=svc:kirigamine --bg --https=443 http://127.0.0.1:8789
+
+[Install]
+WantedBy=default.target

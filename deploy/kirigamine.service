@@ -1,0 +1,12 @@
+[Unit]
+Description=Kirigamine LAN controller
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/kirigamine
+ExecStart=/usr/bin/python3 -B server.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
